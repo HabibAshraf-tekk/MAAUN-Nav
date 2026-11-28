@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MAAUN Wayfinder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="app">
+ <section id="mapwrap">
+  <svg id="map" role="img" aria-label="Interactive campus map with route"></svg>
+  <div class="tip">Tap a building to go there. Zoom in to reveal more labels.</div>
+  <div class="ctl"><button id="m3" aria-pressed="true" aria-label="Switch between 2D and 3D">3D</button><button id="rt" aria-label="Rotate map">&#8635;</button><button id="op" aria-label="Settings">&#9881;</button><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">&minus;</button></div>
+  <div class="opts" id="opts" hidden><b>Settings</b>
+   <div>Walking pace</div><div class="seg" id="spd"><button data-v="60">Relaxed</button><button data-v="80">Normal</button><button data-v="100">Brisk</button></div>
+   <label><input type="checkbox" id="lb"> Building labels</label><label><input type="checkbox" id="tr"> Trees</label>
+   <div>Legend</div><div class="legend"><span><i style="background:hsl(214 45% 58%)"></i>Academic</span><span><i style="background:hsl(34 50% 60%)"></i>Admin</span><span><i style="background:hsl(172 40% 50%)"></i>Library</span><span><i style="background:hsl(252 38% 60%)"></i>Theatre</span><span><i style="background:hsl(16 55% 60%)"></i>Sports</span><span><i style="background:hsl(352 50% 62%)"></i>Food</span></div>
+   <div>Theme</div><div class="seg" id="thm"><button data-v="auto">Auto</button><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div>
+  <div class="toast" id="toast" role="status"></div>
+ </section>
+ <div id="side">
+  <div class="top">
+   <div class="search">
+    <div class="row"><i class="dot"></i><select id="from" aria-label="Start point"></select></div>
+    <div class="row b"><i class="dot"></i><select id="to" aria-label="Destination"></select></div>
+    <button class="swap" id="swap" aria-label="Swap start and destination">&#8645;</button>
+   </div>
+   <input class="srch" id="q" list="pl" placeholder="Search for a place" aria-label="Search for a place"><datalist id="pl"></datalist>
+   <div class="chips" id="chips" role="group" aria-label="Quick destinations"></div><div class="chips" id="rec" role="group" aria-label="Recent routes" style="padding-top:0"></div>
+  </div>
+  <section class="sheet" id="sheet" aria-live="polite">
+   <button class="grab" id="grab" aria-label="Show or hide step-by-step directions"><i></i></button>
+   <div class="sum"><b id="d"></b><span id="t"></span></div>
+   <p class="sub" id="r"></p><p class="sub" id="info"></p>
+   <div class="acts"><button id="nav">&#9654; Start</button><button id="say">&#128266; Listen</button><button id="shr">&#8599; Share</button><button id="fav">&#9734; Save</button></div>
+   <div class="navbar" id="navbar" hidden><button id="pv" aria-label="Previous step">&lsaquo; Back</button><span id="ns"></span><button id="nx" aria-label="Next step">Next &rsaquo;</button></div>
+   <p class="hint">Tap to see step-by-step directions</p>
+   <div class="scroll"><div class="scin"><ol id="steps"></ol>
+   <p class="note">Draft model. Shapes, heights and paths are approximate and traced from satellite imagery. Check on foot before relying on them.</p></div></div>
+  </section>
+ </div>
+</div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
